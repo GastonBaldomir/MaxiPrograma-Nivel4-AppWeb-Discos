@@ -1,0 +1,81 @@
+﻿@model IEnumerable<dominio.Disco>
+
+@{
+    ViewData["Title"] = "Listado";
+}
+
+<h1>Listado</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-outline-success">Agregar Disco</a>
+</p>
+<div class=" row">
+    <form asp-action="Index" method="get">
+        <div class="col-4 m-2">
+            <input type="text" class="form-control" name="filtro" placeholder="Busqueda por nombre..." />
+        </div>
+        <div class="col-2 m-2">
+            <button type="submit" class="btn btn-outline-dark">Buscar</button>
+        </div>
+    </form>
+</div>
+<table class="table">
+    <thead>
+        <tr>
+            @* <th>
+                @Html.DisplayNameFor(model => model.Id)
+            </th> *@
+            <th>
+                @Html.DisplayNameFor(model => model.Titulo)
+            </th>
+            @* <th>
+                @Html.DisplayNameFor(model => model.FechaLanzamiento)
+            </th> *@
+            <th>
+                @Html.DisplayNameFor(model => model.UrlTapa)
+            </th>
+            @* <th>
+                @Html.DisplayNameFor(model => model.CantidadCanciones)
+            </th> *@
+             <th>
+                @Html.DisplayNameFor(model => model.Estilo.Descripcion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TipoEdicion.Descripcion)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+           @*  <td>
+                @Html.DisplayFor(modelItem => item.Id)
+            </td> *@
+            <td>
+                @Html.DisplayFor(modelItem => item.Titulo)
+            </td>
+           @*  <td>
+                @Html.DisplayFor(modelItem => item.FechaLanzamiento)
+            </td> *@
+            <td>
+                    <img src=@item.UrlTapa height="50" alt="Alternate Text" />
+            </td>
+            @* <td>
+                @Html.DisplayFor(modelItem => item.CantidadCanciones)
+            </td> *@
+             <td>
+                @Html.DisplayFor(modelItem => item.Estilo.Descripcion)
+            </td> 
+                <td>
+                    @Html.DisplayFor(modelItem => item.TipoEdicion.Descripcion)
+                </td>
+            <td>
+                 <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary">Editar</a>
+                 <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-dark">Detalle</a>
+                 <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger">Eliminar</a>
+               </td>
+        </tr>
+}
+    </tbody>
+</table>

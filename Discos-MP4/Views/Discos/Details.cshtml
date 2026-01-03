@@ -1,0 +1,71 @@
+﻿@model dominio.Disco
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Detalle del disco:</h1>
+
+<div>
+    <h4>Disco</h4>
+    <hr />
+    <div class="row">
+        <div class="col-8">
+            <dl class="row">
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(model => model.Id)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.Id)
+                </dd>
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(model => model.Titulo)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.Titulo)
+                </dd>
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(model => model.FechaLanzamiento)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.FechaLanzamiento)
+                </dd>
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(model => model.CantidadCanciones)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.CantidadCanciones)
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(model => model.TipoEdicion.Descripcion)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.TipoEdicion.Descripcion)
+                </dd>
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(model => model.Estilo.Descripcion)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.Estilo.Descripcion)
+                </dd>
+
+                <dt class="col-sm-4">
+                    @Html.DisplayNameFor(model => model.UrlTapa)
+                </dt>
+                <dd class="col-sm-8">
+                    @Html.DisplayFor(model => model.UrlTapa)
+                </dd>
+            </dl>
+        </div>
+        <div class="col-4">
+            <img src="@Model.UrlTapa" class="img-fluid" height="50" alt="Imagen del Disco" />
+        </div>
+    </div>
+    
+    
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Editar</a>
+    <a asp-action="Index" class="btn btn-outline-primary">Volver al Listado</a>
+</div>
